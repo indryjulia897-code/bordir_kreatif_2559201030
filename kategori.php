@@ -226,3 +226,18 @@ $success = $_GET['success'] ?? '';
         </ul>
     </nav>
 </header>
+<div class="container">
+
+    <h2>Data Kategori</h2>
+
+    <?php if ($message !== ''): ?>
+        <div class="alert error">
+            <?= aman($message); ?>
+        </div>
+    <?php endif; ?>
+
+    <?php if (isset($pesan_sukses[$success])): ?>
+        <div class="alert success">
+            <?= aman($pesan_sukses[$success]); ?>
+        </div>
+    <?php endif; ?>
