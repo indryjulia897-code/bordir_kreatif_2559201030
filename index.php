@@ -124,3 +124,25 @@
 
         </div>
     </section>
+    ```html
+ <footer>
+        <p>
+            &copy; 2026 THREAD & CO. All rights reserved.
+        </p>
+
+        <div class="social-link">
+            <a href="#">Instagram</a>
+            <a href="#">TikTok</a>
+            <a href="#">Facebook</a>
+        </div>
+
+        <p>
+            Contact:
+            <a href="mailto:indryjulia897@gmail.com">
+                indryjulia897@gmail.com
+            </a>
+        </p>
+    </footer>
+
+</body>
+</html>
