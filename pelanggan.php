@@ -286,4 +286,3 @@ $success = $_GET['success'] ?? '';
                placeholder="Masukkan Nama Pelanggan"
                value="<?= aman($edit_pelanggan['nama_pelanggan'] ?? ''); ?>"
                required>
-
