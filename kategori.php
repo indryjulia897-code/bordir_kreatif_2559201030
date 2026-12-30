@@ -133,3 +133,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit();
             }
         }
+                // HAPUS DATA
+        if ($aksi === 'delete') {
+
+            $id_kategori = trim($_POST['id_kategori'] ?? '');
+
+            $stmt = $koneksi->prepare(
+                "DELETE FROM tbl_kategori_030
+                 WHERE id_kategori = ?"
+            );
+
+            $stmt->bind_param("s", $id_kategori);
+            $stmt->execute();
+            $stmt->close();
+
+            header("Location: kategori.php?success=3");
+            exit();
+        }
+
+    } catch (mysqli_sql_exception $e) {
+
+        if ($e->getCode() == 1451) {
+            $message = "Kategori tidak dapat dihapus karena masih digunakan pada data layanan.";
+        } elseif ($e->getCode() == 1062) {
+            $message = "ID Kategori sudah terdaftar!";
+        } else {
+            error_log($e->getMessage());
+            $message = "Operasi database gagal. Periksa kembali data.";
+        }
+    }
+}
