@@ -163,3 +163,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+// AMBIL DATA UNTUK EDIT
+if (isset($_GET['edit'])) {
+
+    $id_kategori = trim($_GET['edit']);
+
+    $stmt = $koneksi->prepare(
+        "SELECT * FROM tbl_kategori_030
+         WHERE id_kategori = ?"
+    );
+
+    $stmt->bind_param("s", $id_kategori);
+    $stmt->execute();
+
+    $result_edit = $stmt->get_result();
+    $edit_kategori = $result_edit->fetch_assoc();
+
+    $stmt->close();
+
+    if (!$edit_kategori) {
+        $message = "Data kategori tidak ditemukan!";
+    }
+}
+
+$result = $koneksi->query(
+    "SELECT id_kategori, nama_kategori, deskripsi
+     FROM tbl_kategori_030
+     ORDER BY id_kategori ASC"
+);
+
+$pesan_sukses = [
+    '1' => 'Data kategori berhasil ditambahkan!',
+    '2' => 'Data kategori berhasil diperbarui!',
+    '3' => 'Data kategori berhasil dihapus!'
+];
+
+$success = $_GET['success'] ?? '';
+?>
