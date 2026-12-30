@@ -264,4 +264,10 @@ $success = $_GET['success'] ?? '';
                 ? "Edit Data Pelanggan"
                 : "Tambah Data Pelanggan"; ?>
         </h3>
+<input type="hidden"
+               name="csrf_token"
+               value="<?= aman($_SESSION['csrf_token']); ?>">
 
+        <input type="hidden"
+               name="aksi"
+               value="<?= $edit_pelanggan ? 'update' : 'create'; ?>">
