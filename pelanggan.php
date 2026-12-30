@@ -346,4 +346,22 @@ $success = $_GET['success'] ?? '';
                               action="pelanggan.php"
                               style="display:inline;"
                               onsubmit="return confirm('Yakin ingin menghapus data pelanggan ini?');">
-                              
+                               <input type="hidden"
+                                   name="csrf_token"
+                                   value="<?= aman($_SESSION['csrf_token']); ?>">
+
+                            <input type="hidden"
+                                   name="aksi"
+                                   value="delete">
+
+                            <input type="hidden"
+                                   name="id_pelanggan"
+                                   value="<?= aman($row['id_pelanggan']); ?>">
+
+                            <button type="submit" class="btn-delete">
+                                Hapus
+                            </button>
+
+                        </form>
+                    </td>
+                </tr>
