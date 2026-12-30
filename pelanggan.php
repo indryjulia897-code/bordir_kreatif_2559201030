@@ -286,3 +286,18 @@ $success = $_GET['success'] ?? '';
                placeholder="Masukkan Nama Pelanggan"
                value="<?= aman($edit_pelanggan['nama_pelanggan'] ?? ''); ?>"
                required>
+               <label>No HP:</label>
+        <input type="text"
+               name="no_hp"
+               maxlength="13"
+               placeholder="Masukkan Nomor HP"
+               value="<?= aman($edit_pelanggan['no_hp'] ?? ''); ?>"
+               required>
+
+        <label>Alamat:</label>
+        <input type="text"
+               name="alamat"
+               maxlength="30"
+               placeholder="Masukkan Alamat"
+               value="<?= aman($edit_pelanggan['alamat'] ?? ''); ?>"
+               required>
