@@ -44,3 +44,83 @@
             </div>
         </div>
     </section>
+     <section id="About">
+        <div class="about-container">
+
+            <div class="about-text">
+                <p class="deskripsi">About THREAD & CO.</p>
+
+                <h2>KREATIVITAS DALAM SETIAP JAHITAN</h2>
+
+                <p>
+                    Selamat datang di THREAD & CO., tempat untuk
+                    mewujudkan berbagai kebutuhan bordir dan perbaikan
+                    pakaian dengan hasil yang rapi dan berkualitas.
+
+                    Kami menyediakan berbagai layanan mulai dari
+                    perbaikan pakaian, bordir nama, bordir logo,
+                    hingga bordir dengan desain khusus sesuai
+                    keinginan pelanggan.
+
+                    Dengan mengutamakan ketelitian, kreativitas,
+                    dan kualitas pengerjaan, kami berkomitmen
+                    memberikan hasil terbaik untuk setiap pesanan.
+
+                    Terima kasih telah mempercayakan kebutuhan
+                    bordir Anda kepada THREAD & CO.
+                </p>
+            </div>
+
+            <div class="about-img">
+                <img src="asset/bordir.jpg" alt="Kegiatan bordir">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="Gallery">
+        <h2 class="Judul-gallery">LAYANAN KAMI</h2>
+
+        <p class="subjudul-gallery">
+            Berbagai layanan bordir dan perbaikan pakaian
+            untuk memenuhi kebutuhan Anda.
+        </p>
+
+        <div class="gallery-container">
+
+            <div class="gallery-card">
+                <img src="asset/perbaikan-pakaian.jpg" alt="Perbaikan pakaian">
+
+                <h3>PERBAIKAN PAKAIAN</h3>
+
+                <p>
+                    Membantu memperbaiki pakaian yang robek
+                    maupun jahitan yang terlepas.
+                </p>
+            </div>
+
+            <div class="gallery-card">
+                <img src="asset/bordir-nama.jpg" alt="Bordir nama">
+
+                <h3>BORDIR NAMA</h3>
+
+                <p>
+                    Layanan bordir nama dengan hasil rapi
+                    untuk seragam, pakaian, dan kebutuhan lainnya.
+                </p>
+            </div>
+
+            <div class="gallery-card">
+                <img src="asset/bordir-logo.jpg" alt="Bordir logo">
+
+                <h3>BORDIR LOGO</h3>
+
+                <p>
+                    Membuat bordir logo sekolah, instansi,
+                    maupun desain khusus sesuai permintaan pelanggan.
+                </p>
+            </div>
+
+        </div>
+    </section>
