@@ -7,3 +7,22 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+       <nav>
+        <div class="wrapper">
+            <div class="Logo">
+                <a href="index.php">THREAD & CO</a>
+            </div>
+
+            <div class="menu">
+                <ul>
+                    <li><a href="index.php">Home</a></li>
+                    <li><a href="pelanggan.php">Data Pelanggan</a></li>
+                    <li><a href="kategori.php">Data Kategori</a></li>
+                    <li><a href="layanan.php">Data Layanan</a></li>
+                    <li><a href="pesanan.php">Data Pesanan</a></li>
+                    <li><a href="detail_pesanan.php">Detail Pesanan</a></li>
+                    <li><a href="pembayaran.php">Data Pembayaran</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
