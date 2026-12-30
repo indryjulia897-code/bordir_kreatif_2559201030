@@ -26,3 +26,21 @@
             </div>
         </div>
     </nav>
+     <!-- HOME -->
+    <section id="Home">
+        <div class="home-text">
+            <p class="welcome">WELCOME TO</p>
+
+            <h1>THREAD & CO.</h1>
+
+            <p class="kata-home">
+                Wujudkan kreativitas melalui jahitan dan
+                bordir berkualitas untuk setiap kebutuhan Anda.
+            </p>
+
+            <div class="tombol-home">
+                <a href="#About" class="btn-profile">Profile</a>
+                <a href="#Gallery" class="btn-gallery">Gallery</a>
+            </div>
+        </div>
+    </section>
