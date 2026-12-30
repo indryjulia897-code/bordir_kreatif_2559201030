@@ -279,3 +279,11 @@ $success = $_GET['success'] ?? '';
                value="<?= aman($edit_pelanggan['id_pelanggan'] ?? ''); ?>"
                <?= $edit_pelanggan ? 'readonly' : ''; ?>
                required>
+                 <label>Nama Pelanggan:</label>
+        <input type="text"
+               name="nama_pelanggan"
+               maxlength="20"
+               placeholder="Masukkan Nama Pelanggan"
+               value="<?= aman($edit_pelanggan['nama_pelanggan'] ?? ''); ?>"
+               required>
+
