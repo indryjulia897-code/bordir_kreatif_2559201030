@@ -72,7 +72,7 @@
             </div>
 
             <div class="about-img">
-                <img src="asset/bordir.jpg" alt="Kegiatan bordir">
+                <img src="asset/perbaikan jpg.png" alt="Perbaikan pakaian">
             </div>
 
         </div>
@@ -90,7 +90,7 @@
         <div class="gallery-container">
 
             <div class="gallery-card">
-                <img src="asset/perbaikan-pakaian.jpg" alt="Perbaikan pakaian">
+             <img src="asset/pakaian.png" alt="Perbaikan pakaian">
 
                 <h3>PERBAIKAN PAKAIAN</h3>
 
