@@ -327,4 +327,18 @@ $success = $_GET['success'] ?? '';
         </thead>
 
         <tbody>
+ <?php if ($result && $result->num_rows > 0): ?>
 
+            <?php while ($row = $result->fetch_assoc()): ?>
+
+                <tr>
+                    <td><?= aman($row['id_pelanggan']); ?></td>
+                    <td><?= aman($row['nama_pelanggan']); ?></td>
+                    <td><?= aman($row['no_hp']); ?></td>
+                    <td><?= aman($row['alamat']); ?></td>
+
+                    <td>
+                        <a href="pelanggan.php?edit=<?= urlencode($row['id_pelanggan']); ?>"
+                           class="btn-edit">
+                            Edit
+                        </a>
