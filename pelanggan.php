@@ -342,3 +342,8 @@ $success = $_GET['success'] ?? '';
                            class="btn-edit">
                             Edit
                         </a>
+                <form method="POST"
+                              action="pelanggan.php"
+                              style="display:inline;"
+                              onsubmit="return confirm('Yakin ingin menghapus data pelanggan ini?');">
+                              
