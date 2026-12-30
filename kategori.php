@@ -359,3 +359,16 @@ $success = $_GET['success'] ?? '';
 
         </tbody>
     </table>
+        <a href="index.php" class="btn-back">
+        Kembali ke Home
+    </a>
+
+</div>
+
+<footer>
+    <p>© 2026 THREAD & CO. All rights reserved.</p>
+    <p>Contact: indryjulia897@gmail.com</p>
+</footer>
+
+</body>
+</html>
