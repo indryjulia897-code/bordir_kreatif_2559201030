@@ -124,7 +124,7 @@
 
         </div>
     </section>
-    ```html
+    
  <footer>
         <p>
             &copy; 2026 THREAD & CO. All rights reserved.

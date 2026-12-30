@@ -226,3 +226,20 @@ $success = $_GET['success'] ?? '';
     <title>Data Pelanggan - THREAD & CO.</title>
     <link rel="stylesheet" href="style.css">
 </head>
+<body>
+
+<header>
+    <h1>THREAD & CO.</h1>
+
+    <nav>
+        <ul>
+            <li><a href="index.php">Home</a></li>
+            <li><a href="pelanggan.php">Pelanggan</a></li>
+            <li><a href="kategori.php">Kategori</a></li>
+            <li><a href="layanan.php">Layanan</a></li>
+            <li><a href="pesanan.php">Pesanan</a></li>
+            <li><a href="detail_pesanan.php">Detail Pesanan</a></li>
+            <li><a href="pembayaran.php">Pembayaran</a></li>
+        </ul>
+    </nav>
+</header>
