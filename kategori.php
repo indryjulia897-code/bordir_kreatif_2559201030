@@ -291,3 +291,71 @@ $success = $_GET['success'] ?? '';
         <?php endif; ?>
 
     </form>
+        <h3>Daftar Kategori</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID Kategori</th>
+                <th>Nama Kategori</th>
+                <th>Deskripsi</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        <?php if ($result && $result->num_rows > 0): ?>
+
+            <?php while ($row = $result->fetch_assoc()): ?>
+
+                <tr>
+                    <td><?= aman($row['id_kategori']); ?></td>
+                    <td><?= aman($row['nama_kategori']); ?></td>
+                    <td><?= aman($row['deskripsi']); ?></td>
+
+                    <td>
+                        <a href="kategori.php?edit=<?= urlencode($row['id_kategori']); ?>"
+                           class="btn-edit">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                              action="kategori.php"
+                              style="display:inline;"
+                              onsubmit="return confirm('Yakin ingin menghapus kategori ini?');">
+
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="<?= aman($_SESSION['csrf_token']); ?>">
+
+                            <input type="hidden"
+                                   name="aksi"
+                                   value="delete">
+
+                            <input type="hidden"
+                                   name="id_kategori"
+                                   value="<?= aman($row['id_kategori']); ?>">
+
+                            <button type="submit" class="btn-delete">
+                                Hapus
+                            </button>
+
+                        </form>
+                    </td>
+                </tr>
+
+            <?php endwhile; ?>
+
+        <?php else: ?>
+
+            <tr>
+                <td colspan="4" style="text-align:center;">
+                    Belum ada data kategori.
+                </td>
+            </tr>
+
+        <?php endif; ?>
+
+        </tbody>
+    </table>
