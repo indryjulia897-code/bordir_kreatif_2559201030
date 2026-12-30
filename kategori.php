@@ -241,3 +241,53 @@ $success = $_GET['success'] ?? '';
             <?= aman($pesan_sukses[$success]); ?>
         </div>
     <?php endif; ?>
+        <form method="POST" action="kategori.php">
+
+        <h3>
+            <?= $edit_kategori
+                ? "Edit Data Kategori"
+                : "Tambah Data Kategori"; ?>
+        </h3>
+
+        <input type="hidden"
+               name="csrf_token"
+               value="<?= aman($_SESSION['csrf_token']); ?>">
+
+        <input type="hidden"
+               name="aksi"
+               value="<?= $edit_kategori ? 'update' : 'create'; ?>">
+
+        <label>ID Kategori:</label>
+        <input type="text"
+               name="id_kategori"
+               maxlength="5"
+               placeholder="Contoh: KG006"
+               value="<?= aman($edit_kategori['id_kategori'] ?? ''); ?>"
+               <?= $edit_kategori ? 'readonly' : ''; ?>
+               required>
+
+        <label>Nama Kategori:</label>
+        <input type="text"
+               name="nama_kategori"
+               maxlength="100"
+               placeholder="Masukkan Nama Kategori"
+               value="<?= aman($edit_kategori['nama_kategori'] ?? ''); ?>"
+               required>
+
+        <label>Deskripsi:</label>
+        <textarea name="deskripsi"
+                  rows="4"
+                  placeholder="Masukkan Deskripsi Kategori"
+                  required><?= aman($edit_kategori['deskripsi'] ?? ''); ?></textarea>
+
+        <button type="submit">
+            <?= $edit_kategori ? "Update Data" : "Tambah Data"; ?>
+        </button>
+
+        <?php if ($edit_kategori): ?>
+            <a href="kategori.php" class="btn-cancel">
+                Batal
+            </a>
+        <?php endif; ?>
+
+    </form>
