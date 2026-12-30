@@ -252,3 +252,10 @@ $success = $_GET['success'] ?? '';
             <?= aman($message); ?>
         </div>
     <?php endif; ?>
+     <?php if (isset($pesan_sukses[$success])): ?>
+        <div class="alert success">
+            <?= aman($pesan_sukses[$success]); ?>
+        </div>
+    <?php endif; ?>
+
+    <form method="POST" action="pelanggan.php">
