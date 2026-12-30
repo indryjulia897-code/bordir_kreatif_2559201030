@@ -259,3 +259,9 @@ $success = $_GET['success'] ?? '';
     <?php endif; ?>
 
     <form method="POST" action="pelanggan.php">
+        <h3>
+            <?= $edit_pelanggan
+                ? "Edit Data Pelanggan"
+                : "Tambah Data Pelanggan"; ?>
+        </h3>
+
