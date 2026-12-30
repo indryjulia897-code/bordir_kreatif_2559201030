@@ -243,3 +243,12 @@ $success = $_GET['success'] ?? '';
         </ul>
     </nav>
 </header>
+<div class="container">
+
+    <h2>Data Pelanggan</h2>
+
+    <?php if ($message !== ''): ?>
+        <div class="alert error">
+            <?= aman($message); ?>
+        </div>
+    <?php endif; ?>
