@@ -313,3 +313,18 @@ $success = $_GET['success'] ?? '';
         <?php endif; ?>
 
     </form>
+    <h3>Daftar Pelanggan</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID Pelanggan</th>
+                <th>Nama Pelanggan</th>
+                <th>No HP</th>
+                <th>Alamat</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
