@@ -271,3 +271,11 @@ $success = $_GET['success'] ?? '';
         <input type="hidden"
                name="aksi"
                value="<?= $edit_pelanggan ? 'update' : 'create'; ?>">
+               <label>ID Pelanggan:</label>
+        <input type="text"
+               name="id_pelanggan"
+               maxlength="5"
+               placeholder="Contoh: PL005"
+               value="<?= aman($edit_pelanggan['id_pelanggan'] ?? ''); ?>"
+               <?= $edit_pelanggan ? 'readonly' : ''; ?>
+               required>
