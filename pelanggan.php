@@ -365,3 +365,30 @@ $success = $_GET['success'] ?? '';
                         </form>
                     </td>
                 </tr>
+                 <?php endwhile; ?>
+
+        <?php else: ?>
+
+            <tr>
+                <td colspan="5" style="text-align:center;">
+                    Belum ada data pelanggan.
+                </td>
+            </tr>
+
+        <?php endif; ?>
+
+        </tbody>
+    </table>
+     <a href="index.php" class="btn-back">
+        Kembali ke Home
+    </a>
+
+</div>
+
+<footer>
+    <p>© 2026 THREAD & CO. All rights reserved.</p>
+    <p>Contact: indryjulia897@gmail.com</p>
+</footer>
+
+</body>
+</html>
