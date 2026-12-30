@@ -92,3 +92,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $cek->close();
             }
         }
+                // UPDATE DATA
+        if ($aksi === 'update') {
+
+            $id_kategori = trim($_POST['id_kategori'] ?? '');
+            $nama_kategori = trim($_POST['nama_kategori'] ?? '');
+            $deskripsi = trim($_POST['deskripsi'] ?? '');
+
+            if (
+                $id_kategori === '' ||
+                $nama_kategori === '' ||
+                $deskripsi === ''
+            ) {
+                $message = "Semua field wajib diisi!";
+            } elseif (
+                strlen($id_kategori) > 5 ||
+                mb_strlen($nama_kategori) > 100
+            ) {
+                $message = "Panjang data melebihi batas kolom!";
+            } else {
+
+                $stmt = $koneksi->prepare(
+                    "UPDATE tbl_kategori_030
+                     SET nama_kategori = ?,
+                         deskripsi = ?
+                     WHERE id_kategori = ?"
+                );
+
+                $stmt->bind_param(
+                    "sss",
+                    $nama_kategori,
+                    $deskripsi,
+                    $id_kategori
+                );
+
+                $stmt->execute();
+                $stmt->close();
+
+                header("Location: kategori.php?success=2");
+                exit();
+            }
+        }
