@@ -301,3 +301,15 @@ $success = $_GET['success'] ?? '';
                placeholder="Masukkan Alamat"
                value="<?= aman($edit_pelanggan['alamat'] ?? ''); ?>"
                required>
+
+        <button type="submit">
+            <?= $edit_pelanggan ? "Update Data" : "Tambah Data"; ?>
+        </button>
+
+        <?php if ($edit_pelanggan): ?>
+            <a href="pelanggan.php" class="btn-cancel">
+                Batal
+            </a>
+        <?php endif; ?>
+
+    </form>
