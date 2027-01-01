@@ -422,3 +422,229 @@ $query_layanan = mysqli_query($koneksi,
 
     </form>
 </section>
+<section class="layanan-card">
+
+    <h2>Daftar Layanan</h2>
+
+    <div class="table-wrapper">
+
+        <table class="table-layanan">
+
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>ID Layanan</th>
+                    <th>Kategori</th>
+                    <th>Nama Layanan</th>
+                    <th>Deskripsi</th>
+                    <th>Tarif</th>
+                    <th>Estimasi</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <?php
+                $no = 1;
+
+                if (mysqli_num_rows($query_layanan) > 0) :
+                    while ($layanan = mysqli_fetch_assoc($query_layanan)) :
+                ?>
+
+                    <tr>
+                        <td><?= $no++; ?></td>
+                        <td><?= aman($layanan['id_layanan']); ?></td>
+                        <td><?= aman($layanan['nama_kategori']); ?></td>
+                        <td><?= aman($layanan['nama_layanan']); ?></td>
+                        <td><?= aman($layanan['deskripsi']); ?></td>
+
+                        <td>
+                            Rp <?= number_format((float)$layanan['tarif'], 0, ',', '.'); ?>
+                        </td>
+
+                        <td><?= aman($layanan['estimasi_pengerjaan']); ?> hari</td>
+                        <td><?= aman($layanan['status_layanan']); ?></td>
+
+                        <td>
+                            <a class="btn btn-edit"
+                               href="layanan.php?edit=<?= urlencode($layanan['id_layanan']); ?>">
+                                Edit
+                            </a>
+
+                            <form method="POST"
+                                  style="display:inline;"
+                                  onsubmit="return confirm('Yakin ingin menghapus layanan ini?');">
+
+                                <input type="hidden" name="csrf_token"
+                                       value="<?= aman($_SESSION['csrf_token']); ?>">
+
+                                <input type="hidden" name="aksi" value="hapus">
+
+                                <input type="hidden" name="id_layanan"
+                                       value="<?= aman($layanan['id_layanan']); ?>">
+
+                                <button type="submit" class="btn btn-delete">
+                                    Hapus
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+
+                <?php
+                    endwhile;
+                else :
+                ?>
+
+                    <tr>
+                        <td colspan="9" style="text-align:center;">
+                            Belum ada data layanan.
+                        </td>
+                    </tr>
+
+                <?php endif; ?>
+
+            </tbody>
+
+        </table>
+
+    </div>
+</section>
+<style>
+    .layanan-container {
+        max-width: 1150px;
+        margin: 40px auto;
+        padding: 25px;
+    }
+
+    .layanan-container h1 {
+        color: #5c4033;
+        margin-bottom: 10px;
+    }
+
+    .layanan-container p {
+        color: #80675b;
+    }
+
+    .layanan-card {
+        background: #fffaf5;
+        padding: 25px;
+        border-radius: 12px;
+        margin: 25px 0;
+        box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    }
+
+    .layanan-form {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .layanan-form input,
+    .layanan-form select,
+    .layanan-form textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #d9c5b8;
+        border-radius: 6px;
+        box-sizing: border-box;
+    }
+
+    .layanan-form textarea {
+        min-height: 90px;
+        resize: vertical;
+    }
+
+    .full-width {
+        grid-column: 1 / -1;
+    }
+
+    .btn {
+        padding: 9px 14px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 13px;
+    }
+
+    .btn-save {
+        background: #795548;
+        color: white;
+    }
+
+    .btn-edit {
+        background: #c49a6c;
+        color: white;
+    }
+
+    .btn-delete {
+        background: #b85c5c;
+        color: white;
+    }
+
+    .btn-cancel {
+        background: #777;
+        color: white;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .table-layanan {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+    }
+
+    .table-layanan th,
+    .table-layanan td {
+        padding: 12px;
+        border: 1px solid #e5d8ce;
+        text-align: left;
+    }
+
+    .table-layanan th {
+        background: #795548;
+        color: white;
+    }
+
+    .table-layanan tr:nth-child(even) {
+        background: #fffaf5;
+    }
+
+    .alert {
+        padding: 12px;
+        border-radius: 6px;
+        margin: 15px 0;
+    }
+
+    .success {
+        background: #e4f3e5;
+        color: #286438;
+    }
+
+    .error {
+        background: #f9e2e2;
+        color: #923b3b;
+    }
+
+    @media(max-width: 650px) {
+        .layanan-form {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+</main>
+
+<footer>
+    <p>&copy; 2027 THREAD & CO. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
