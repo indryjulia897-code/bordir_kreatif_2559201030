@@ -108,3 +108,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Location: pembayaran.php?success=1');
             exit();
         }
+                if ($aksi === 'update') {
+
+            $stmt = $koneksi->prepare("
+                UPDATE tbl_pembayaran_030
+                SET
+                    id_pesanan = ?,
+                    tanggal_pembayaran = ?,
+                    metode_pembayaran = ?,
+                    jumlah_bayar = ?,
+                    status_pembayaran = ?
+                WHERE id_pembayaran = ?
+            ");
+
+            $stmt->bind_param(
+                "sssdss",
+                $input['id_pesanan'],
+                $input['tanggal_pembayaran'],
+                $input['metode_pembayaran'],
+                $jumlah_bayar,
+                $input['status_pembayaran'],
+                $id
+            );
+
+            $stmt->execute();
+            $stmt->close();
+
+            header('Location: pembayaran.php?success=2');
+            exit();
+        }
