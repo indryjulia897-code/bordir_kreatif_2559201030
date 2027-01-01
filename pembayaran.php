@@ -384,3 +384,76 @@ $success = (string)($_GET['success'] ?? '');
         <?php endif; ?>
 
     </form>
+        <h3>Daftar Pembayaran</h3>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID Pembayaran</th>
+                <th>ID Pesanan</th>
+                <th>Nama Pelanggan</th>
+                <th>Tanggal Pembayaran</th>
+                <th>Metode</th>
+                <th>Jumlah Bayar</th>
+                <th>Status</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <?php if (!$result->num_rows): ?>
+
+                <tr>
+                    <td colspan="8">Belum ada data pembayaran.</td>
+                </tr>
+
+            <?php endif; ?>
+
+            <?php while ($r = $result->fetch_assoc()): ?>
+
+                <tr>
+
+                    <td><?= aman($r['id_pembayaran']) ?></td>
+                    <td><?= aman($r['id_pesanan']) ?></td>
+                    <td><?= aman($r['nama_pelanggan']) ?></td>
+                    <td><?= aman($r['tanggal_pembayaran']) ?></td>
+                    <td><?= aman($r['metode_pembayaran']) ?></td>
+                    <td><?= aman(rp($r['jumlah_bayar'])) ?></td>
+                    <td><?= aman($r['status_pembayaran']) ?></td>
+
+                    <td>
+
+                        <a href="pembayaran.php?edit=<?= urlencode($r['id_pembayaran']) ?>">
+                            Edit
+                        </a>
+
+                        <form method="POST" action="pembayaran.php">
+
+                            <input type="hidden" name="csrf_token"
+                                value="<?= aman($_SESSION['csrf_token']) ?>">
+
+                            <input type="hidden" name="aksi" value="delete">
+
+                            <input type="hidden" name="id_pembayaran"
+                                value="<?= aman($r['id_pembayaran']) ?>">
+
+                            <button type="submit"
+                                onclick="return confirm('Yakin ingin menghapus pembayaran ini?')">
+                                Hapus
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+            <?php endwhile; ?>
+
+        </tbody>
+
+    </table>
+
+</div>
