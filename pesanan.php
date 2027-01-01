@@ -419,3 +419,103 @@ $success = $_GET['success'] ?? '';
         <?php endif; ?>
 
     </form>
+        <h3>Daftar Pesanan</h3>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID Pesanan</th>
+                <th>Pelanggan</th>
+                <th>Tanggal Pesanan</th>
+                <th>Deadline</th>
+                <th>Pengambilan</th>
+                <th>Jenis Bahan</th>
+                <th>Catatan</th>
+                <th>Status</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        <?php if ($result && $result->num_rows > 0): ?>
+
+            <?php while ($row = $result->fetch_assoc()): ?>
+
+                <tr>
+
+                    <td><?= aman($row['id_pesanan']); ?></td>
+
+                    <td>
+                        <?= aman($row['nama_pelanggan'] ?? $row['id_pelanggan']); ?>
+                    </td>
+
+                    <td><?= aman($row['tanggal_pesanan']); ?></td>
+
+                    <td><?= aman($row['tanggal_deadline']); ?></td>
+
+                    <td>
+                        <?= aman($row['tanggal_pengambilan'] ?? '-'); ?>
+                    </td>
+
+                    <td><?= aman($row['jenis_bahan']); ?></td>
+
+                    <td><?= aman($row['catatan_pesanan']); ?></td>
+
+                    <td><?= aman($row['status_pesanan']); ?></td>
+
+                    <td>
+
+                        <a href="pesanan.php?edit=<?= urlencode($row['id_pesanan']); ?>"
+                           class="btn-edit">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                              action="pesanan.php"
+                              onsubmit="return confirm('Yakin ingin menghapus data pesanan ini?');">
+
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="<?= aman($_SESSION['csrf_token']); ?>">
+
+                            <input type="hidden"
+                                   name="aksi"
+                                   value="delete">
+
+                            <input type="hidden"
+                                   name="id_pesanan"
+                                   value="<?= aman($row['id_pesanan']); ?>">
+
+                            <button type="submit" class="btn-delete">
+                                Hapus
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+            <?php endwhile; ?>
+
+        <?php else: ?>
+
+            <tr>
+                <td colspan="9">
+                    Belum ada data pesanan.
+                </td>
+            </tr>
+
+        <?php endif; ?>
+
+        </tbody>
+
+    </table>
+
+    <a href="index.php" class="btn-back">
+        Kembali ke Dashboard
+    </a>
+
+</div>
