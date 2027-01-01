@@ -137,3 +137,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Location: pembayaran.php?success=2');
             exit();
         }
+                if ($aksi === 'delete') {
+
+            $stmt = $koneksi->prepare("
+                DELETE FROM tbl_pembayaran_030
+                WHERE id_pembayaran = ?
+            ");
+
+            $stmt->bind_param("s", $id);
+            $stmt->execute();
+            $stmt->close();
+
+            header('Location: pembayaran.php?success=3');
+            exit();
+        }
+
+    } catch (Throwable $e) {
+
+        if ($e instanceof mysqli_sql_exception) {
+
+            if ($e->getCode() == 1062) {
+                $message = 'ID Pembayaran sudah terdaftar!';
+            } elseif ($e->getCode() == 1452) {
+                $message = 'Data pesanan tidak ditemukan.';
+            } elseif ($e->getCode() == 1451) {
+                $message = 'Data pembayaran tidak dapat dihapus karena masih digunakan.';
+            } else {
+                $message = 'Operasi database gagal: ' . $e->getMessage();
+            }
+
+        } else {
+            $message = $e->getMessage();
+        }
+    }
+}
