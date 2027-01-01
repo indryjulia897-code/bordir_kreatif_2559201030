@@ -274,3 +274,113 @@ $success = (string)($_GET['success'] ?? '');
     <?php if (isset($pesan_sukses[$success])): ?>
         <p><?= aman($pesan_sukses[$success]) ?></p>
     <?php endif; ?>
+        <form method="POST" action="pembayaran.php">
+
+        <h3>
+            <?= $edit ? 'Edit Data Pembayaran' : 'Tambah Data Pembayaran' ?>
+        </h3>
+
+        <input type="hidden" name="csrf_token"
+            value="<?= aman($_SESSION['csrf_token']) ?>">
+
+        <input type="hidden" name="aksi"
+            value="<?= $edit ? 'update' : 'create' ?>">
+
+        <label>ID Pembayaran</label>
+
+        <input
+            type="text"
+            name="id_pembayaran"
+            maxlength="5"
+            placeholder="Contoh: PB005"
+            value="<?= aman($input['id_pembayaran']) ?>"
+            <?= $edit ? 'readonly' : '' ?>
+            required
+        >
+
+        <label>Pesanan</label>
+
+        <select name="id_pesanan" required>
+
+            <option value="">-- Pilih Pesanan --</option>
+
+            <?php while ($p = $data_pesanan->fetch_assoc()): ?>
+
+                <option
+                    value="<?= aman($p['id_pesanan']) ?>"
+                    <?= $input['id_pesanan'] === $p['id_pesanan'] ? 'selected' : '' ?>
+                >
+                    <?= aman($p['id_pesanan'] . ' - ' . $p['nama_pelanggan']) ?>
+                </option>
+
+            <?php endwhile; ?>
+
+        </select>
+
+        <label>Tanggal Pembayaran</label>
+
+        <input
+            type="date"
+            name="tanggal_pembayaran"
+            value="<?= aman(substr($input['tanggal_pembayaran'], 0, 10)) ?>"
+            required
+        >
+
+        <label>Metode Pembayaran</label>
+
+        <select name="metode_pembayaran" required>
+
+            <option value="">-- Pilih Metode --</option>
+
+            <?php foreach ($metode as $m): ?>
+
+                <option
+                    value="<?= aman($m) ?>"
+                    <?= $input['metode_pembayaran'] === $m ? 'selected' : '' ?>
+                >
+                    <?= aman($m) ?>
+                </option>
+
+            <?php endforeach; ?>
+
+        </select>
+
+        <label>Jumlah Bayar</label>
+
+        <input
+            type="number"
+            name="jumlah_bayar"
+            min="0"
+            step="0.01"
+            value="<?= aman($input['jumlah_bayar']) ?>"
+            required
+        >
+
+        <label>Status Pembayaran</label>
+
+        <select name="status_pembayaran" required>
+
+            <option value="">-- Pilih Status --</option>
+
+            <?php foreach ($status as $st): ?>
+
+                <option
+                    value="<?= aman($st) ?>"
+                    <?= $input['status_pembayaran'] === $st ? 'selected' : '' ?>
+                >
+                    <?= aman($st) ?>
+                </option>
+
+            <?php endforeach; ?>
+
+        </select>
+
+        <button type="submit">
+            <?= $edit ? 'Update Data' : 'Simpan Data' ?>
+        </button>
+
+        <?php if ($edit): ?>
+            <a href="pembayaran.php">Batal</a>
+        <?php endif; ?>
+
+    </form>
