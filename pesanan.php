@@ -304,4 +304,118 @@ $success = $_GET['success'] ?? '';
             <?= aman($pesan_sukses[$success]); ?>
         </div>
     <?php endif; ?>
-    
+        <form method="POST" action="pesanan.php">
+
+        <h3>
+            <?= $edit_pesanan ? "Edit Data Pesanan" : "Tambah Data Pesanan"; ?>
+        </h3>
+
+        <input type="hidden"
+               name="csrf_token"
+               value="<?= aman($_SESSION['csrf_token']); ?>">
+
+        <input type="hidden"
+               name="aksi"
+               value="<?= $edit_pesanan ? 'update' : 'create'; ?>">
+
+        <label>ID Pesanan:</label>
+
+        <input type="text"
+               name="id_pesanan"
+               maxlength="5"
+               placeholder="Contoh: PS005"
+               value="<?= aman($edit_pesanan['id_pesanan'] ?? ''); ?>"
+               <?= $edit_pesanan ? 'readonly' : ''; ?>
+               required>
+
+        <label>Pelanggan:</label>
+
+        <select name="id_pelanggan" required>
+
+            <option value="">-- Pilih Pelanggan --</option>
+
+            <?php foreach ($pelanggan_list as $p): ?>
+
+                <option
+                    value="<?= aman($p['id_pelanggan']); ?>"
+                    <?= (string)($edit_pesanan['id_pelanggan'] ?? '') === (string)$p['id_pelanggan'] ? 'selected' : ''; ?>
+                >
+                    <?= aman($p['id_pelanggan']); ?> -
+                    <?= aman($p['nama_pelanggan']); ?>
+                </option>
+
+            <?php endforeach; ?>
+
+        </select>
+
+        <label>Tanggal Pesanan:</label>
+
+        <input type="date"
+               name="tanggal_pesanan"
+               value="<?= aman($edit_pesanan['tanggal_pesanan'] ?? ''); ?>"
+               required>
+
+        <label>Tanggal Deadline:</label>
+
+        <input type="date"
+               name="tanggal_deadline"
+               value="<?= aman($edit_pesanan['tanggal_deadline'] ?? ''); ?>"
+               required>
+
+        <label>Tanggal Pengambilan:</label>
+
+        <input type="date"
+               name="tanggal_pengambilan"
+               value="<?= aman($edit_pesanan['tanggal_pengambilan'] ?? ''); ?>">
+
+        <label>Jenis Bahan:</label>
+
+        <input type="text"
+               name="jenis_bahan"
+               maxlength="100"
+               placeholder="Contoh: Katun"
+               value="<?= aman($edit_pesanan['jenis_bahan'] ?? ''); ?>"
+               required>
+
+        <label>Catatan Pesanan:</label>
+
+        <textarea name="catatan_pesanan"
+                  rows="4"
+                  placeholder="Masukkan catatan pesanan"><?= aman($edit_pesanan['catatan_pesanan'] ?? ''); ?></textarea>
+
+        <label>Status Pesanan:</label>
+
+        <select name="status_pesanan" required>
+
+            <option value="">-- Pilih Status --</option>
+
+            <?php
+            $status = ['Menunggu', 'Diproses', 'Selesai', 'Diambil'];
+            ?>
+
+            <?php foreach ($status as $st): ?>
+
+                <option
+                    value="<?= aman($st); ?>"
+                    <?= ($edit_pesanan['status_pesanan'] ?? '') === $st ? 'selected' : ''; ?>
+                >
+                    <?= aman($st); ?>
+                </option>
+
+            <?php endforeach; ?>
+
+        </select>
+
+        <button type="submit">
+            <?= $edit_pesanan ? "Update Data" : "Tambah Data"; ?>
+        </button>
+
+        <?php if ($edit_pesanan): ?>
+
+            <a href="pesanan.php" class="btn-cancel">
+                Batal
+            </a>
+
+        <?php endif; ?>
+
+    </form>
