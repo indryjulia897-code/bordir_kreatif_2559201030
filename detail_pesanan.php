@@ -284,3 +284,9 @@ $success = $_GET['success'] ?? '';
     </table>
 
 </main>
+<footer>
+    <p>&copy; 2026 THREAD & CO. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
