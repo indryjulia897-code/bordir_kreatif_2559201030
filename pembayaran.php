@@ -231,3 +231,46 @@ $pesan_sukses = [
 
 $success = (string)($_GET['success'] ?? '');
 ?>
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Data Pembayaran - THREAD & CO.</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+    <h1>THREAD & CO.</h1>
+
+    <nav>
+        <ul>
+            <li><a href="index.php">Home</a></li>
+            <li><a href="pelanggan.php">Pelanggan</a></li>
+            <li><a href="kategori.php">Kategori</a></li>
+            <li><a href="layanan.php">Layanan</a></li>
+            <li><a href="pesanan.php">Pesanan</a></li>
+            <li><a href="detail_pesanan.php">Detail Pesanan</a></li>
+            <li><a href="pembayaran.php">Pembayaran</a></li>
+        </ul>
+    </nav>
+
+</header>
+
+<div class="container">
+
+    <h2>DATA PEMBAYARAN</h2>
+
+    <?php if ($message !== ''): ?>
+        <p><?= aman($message) ?></p>
+    <?php endif; ?>
+
+    <?php if (isset($pesan_sukses[$success])): ?>
+        <p><?= aman($pesan_sukses[$success]) ?></p>
+    <?php endif; ?>
