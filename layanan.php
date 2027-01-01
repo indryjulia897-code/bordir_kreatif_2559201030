@@ -234,3 +234,191 @@ $query_layanan = mysqli_query($koneksi,
             <?= aman($pesan); ?>
         </div>
     <?php endif; ?>
+    <section class="layanan-card">
+
+    <h2>
+        <?= $data_edit ? 'Edit Data Layanan' : 'Tambah Layanan Baru'; ?>
+    </h2>
+
+    <form method="POST" class="layanan-form">
+
+        <input type="hidden" name="csrf_token"
+               value="<?= aman($_SESSION['csrf_token']); ?>">
+
+        <input type="hidden" name="aksi"
+               value="<?= $data_edit ? 'edit' : 'tambah'; ?>">
+
+        <div>
+            <label>ID Layanan</label>
+            <input type="text" name="id_layanan"
+                   maxlength="5" required
+                   value="<?= aman($data_edit['id_layanan'] ?? ''); ?>"
+                   <?= $data_edit ? 'readonly' : ''; ?>>
+        </div>
+
+        <div>
+            <label>Kategori</label>
+            <select name="id_kategori" required>
+                <option value="">-- Pilih Kategori --</option>
+
+                <?php while ($kategori = mysqli_fetch_assoc($query_kategori)) : ?>
+                    <option value="<?= aman($kategori['id_kategori']); ?>"
+                        <?= (
+                            isset($data_edit['id_kategori']) &&
+                            $data_edit['id_kategori'] === $kategori['id_kategori']
+                        ) ? 'selected' : ''; ?>>
+
+                        <?= aman($kategori['nama_kategori']); ?>
+
+                    </option>
+                <?php endwhile; ?>
+            </select>
+        </div>
+
+        <div class="full-width">
+            <label>Nama Layanan</label>
+            <input type="text" name="nama_layanan"
+                   maxlength="100" required
+                   value="<?= aman($data_edit['nama_layanan'] ?? ''); ?>">
+        </div>
+
+        <div class="full-width">
+            <label>Deskripsi</label>
+            <textarea name="deskripsi"><?= aman($data_edit['deskripsi'] ?? ''); ?></textarea>
+        </div>
+
+        <div>
+            <label>Tarif (Rp)</label>
+            <input type="number" name="tarif"
+                   min="0" step="0.01" required
+                   value="<?= aman($data_edit['tarif'] ?? ''); ?>">
+        </div>
+
+        <div>
+            <label>Estimasi Pengerjaan (Hari)</label>
+            <input type="number" name="estimasi_pengerjaan"
+                   min="1" step="1" required
+                   value="<?= aman($data_edit['estimasi_pengerjaan'] ?? ''); ?>">
+        </div>
+
+        <div>
+            <label>Status Layanan</label>
+            <select name="status_layanan" required>
+                <option value="Sedia"
+                    <?= ($data_edit['status_layanan'] ?? '') === 'Sedia' ? 'selected' : ''; ?>>
+                    Sedia
+                </option>
+
+                <option value="Tidak tersedia"
+                    <?= ($data_edit['status_layanan'] ?? '') === 'Tidak tersedia' ? 'selected' : ''; ?>>
+                    Tidak tersedia
+                </option>
+            </select>
+        </div>
+
+        <div class="full-width">
+            <button type="submit" class="btn btn-save">
+                <?= $data_edit ? 'Simpan Perubahan' : 'Tambah Layanan'; ?>
+            </button>
+
+            <?php if ($data_edit) : ?>
+                <a href="layanan.php" class="btn btn-cancel">Batal</a>
+            <?php endif; ?>
+        </div>
+
+    </form>
+</section>
+<section class="layanan-card">
+
+    <h2>
+        <?= $data_edit ? 'Edit Data Layanan' : 'Tambah Layanan Baru'; ?>
+    </h2>
+
+    <form method="POST" class="layanan-form">
+
+        <input type="hidden" name="csrf_token"
+               value="<?= aman($_SESSION['csrf_token']); ?>">
+
+        <input type="hidden" name="aksi"
+               value="<?= $data_edit ? 'edit' : 'tambah'; ?>">
+
+        <div>
+            <label>ID Layanan</label>
+            <input type="text" name="id_layanan"
+                   maxlength="5" required
+                   value="<?= aman($data_edit['id_layanan'] ?? ''); ?>"
+                   <?= $data_edit ? 'readonly' : ''; ?>>
+        </div>
+
+        <div>
+            <label>Kategori</label>
+            <select name="id_kategori" required>
+                <option value="">-- Pilih Kategori --</option>
+
+                <?php while ($kategori = mysqli_fetch_assoc($query_kategori)) : ?>
+                    <option value="<?= aman($kategori['id_kategori']); ?>"
+                        <?= (
+                            isset($data_edit['id_kategori']) &&
+                            $data_edit['id_kategori'] === $kategori['id_kategori']
+                        ) ? 'selected' : ''; ?>>
+
+                        <?= aman($kategori['nama_kategori']); ?>
+
+                    </option>
+                <?php endwhile; ?>
+            </select>
+        </div>
+
+        <div class="full-width">
+            <label>Nama Layanan</label>
+            <input type="text" name="nama_layanan"
+                   maxlength="100" required
+                   value="<?= aman($data_edit['nama_layanan'] ?? ''); ?>">
+        </div>
+
+        <div class="full-width">
+            <label>Deskripsi</label>
+            <textarea name="deskripsi"><?= aman($data_edit['deskripsi'] ?? ''); ?></textarea>
+        </div>
+
+        <div>
+            <label>Tarif (Rp)</label>
+            <input type="number" name="tarif"
+                   min="0" step="0.01" required
+                   value="<?= aman($data_edit['tarif'] ?? ''); ?>">
+        </div>
+
+        <div>
+            <label>Estimasi Pengerjaan (Hari)</label>
+            <input type="number" name="estimasi_pengerjaan"
+                   min="1" step="1" required
+                   value="<?= aman($data_edit['estimasi_pengerjaan'] ?? ''); ?>">
+        </div>
+
+        <div>
+            <label>Status Layanan</label>
+            <select name="status_layanan" required>
+                <option value="Sedia"
+                    <?= ($data_edit['status_layanan'] ?? '') === 'Sedia' ? 'selected' : ''; ?>>
+                    Sedia
+                </option>
+
+                <option value="Tidak tersedia"
+                    <?= ($data_edit['status_layanan'] ?? '') === 'Tidak tersedia' ? 'selected' : ''; ?>>
+                    Tidak tersedia
+                </option>
+            </select>
+        </div>
+
+        <div class="full-width">
+            <button type="submit" class="btn btn-save">
+                <?= $data_edit ? 'Simpan Perubahan' : 'Tambah Layanan'; ?>
+            </button>
+
+            <?php if ($data_edit) : ?>
+                <a href="layanan.php" class="btn btn-cancel">Batal</a>
+            <?php endif; ?>
+        </div>
+
+    </form>
+</section>
