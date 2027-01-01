@@ -87,3 +87,59 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header("Location: detail_pesanan.php?success=edit");
             exit();
         }
+                if ($aksi === 'delete') {
+            $id_detail_pesanan = trim($_POST['id_detail_pesanan']);
+
+            $stmt = $koneksi->prepare("DELETE FROM tbl_detail_pesanan_030 WHERE id_detail_pesanan = ?");
+            $stmt->bind_param("s", $id_detail_pesanan);
+            $stmt->execute();
+            $stmt->close();
+
+            header("Location: detail_pesanan.php?success=hapus");
+            exit();
+        }
+
+    } catch (mysqli_sql_exception $e) {
+        if ($e->getCode() == 1062) {
+            $message = "ID detail pesanan sudah digunakan.";
+        } elseif ($e->getCode() == 1452) {
+            $message = "Data pesanan atau layanan tidak ditemukan.";
+        } elseif ($e->getCode() == 1451) {
+            $message = "Data tidak dapat dihapus karena masih digunakan.";
+        } else {
+            $message = "Terjadi kesalahan: " . $e->getMessage();
+        }
+    } catch (Exception $e) {
+        $message = $e->getMessage();
+    }
+}
+if (isset($_GET['edit'])) {
+    $id = $_GET['edit'];
+
+    $stmt = $koneksi->prepare("SELECT * FROM tbl_detail_pesanan_030 WHERE id_detail_pesanan = ?");
+    $stmt->bind_param("s", $id);
+    $stmt->execute();
+    $edit_detail = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+}
+
+$data_pesanan = $koneksi->query("SELECT id_pesanan FROM tbl_pesanan_030 ORDER BY id_pesanan ASC");
+
+$data_layanan = $koneksi->query("SELECT id_layanan, nama_layanan, tarif FROM tbl_layanan_030 ORDER BY id_layanan ASC");
+
+$data_detail = $koneksi->query("
+    SELECT d.*, p.id_pesanan, l.nama_layanan
+    FROM tbl_detail_pesanan_030 d
+    JOIN tbl_pesanan_030 p ON d.id_pesanan = p.id_pesanan
+    JOIN tbl_layanan_030 l ON d.id_layanan = l.id_layanan
+    ORDER BY d.id_detail_pesanan ASC
+");
+
+$pesan_sukses = [
+    'tambah' => 'Data detail pesanan berhasil ditambahkan.',
+    'edit' => 'Data detail pesanan berhasil diperbarui.',
+    'hapus' => 'Data detail pesanan berhasil dihapus.'
+];
+
+$success = $_GET['success'] ?? '';
+?>
