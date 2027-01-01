@@ -180,3 +180,63 @@ $success = $_GET['success'] ?? '';
     <?php if (isset($pesan_sukses[$success])): ?>
         <p><?= aman($pesan_sukses[$success]) ?></p>
     <?php endif; ?>
+        <h3><?= $edit_detail ? 'Edit Detail Pesanan' : 'Tambah Detail Pesanan' ?></h3>
+
+    <form method="POST" action="detail_pesanan.php">
+
+        <input type="hidden" name="csrf_token" value="<?= aman($_SESSION['csrf_token']) ?>">
+
+        <input type="hidden" name="aksi" value="<?= $edit_detail ? 'update' : 'create' ?>">
+
+        <label>ID Detail Pesanan</label>
+        <input type="text" name="id_detail_pesanan"
+            maxlength="5"
+            value="<?= aman($edit_detail['id_detail_pesanan'] ?? '') ?>"
+            <?= $edit_detail ? 'readonly' : 'required' ?>>
+
+        <label>ID Pesanan</label>
+        <select name="id_pesanan" required>
+            <option value="">Pilih Pesanan</option>
+            <?php while ($p = $data_pesanan->fetch_assoc()): ?>
+                <option value="<?= aman($p['id_pesanan']) ?>"
+                    <?= ($edit_detail['id_pesanan'] ?? '') == $p['id_pesanan'] ? 'selected' : '' ?>>
+                    <?= aman($p['id_pesanan']) ?>
+                </option>
+            <?php endwhile; ?>
+        </select>
+
+        <label>Nama Layanan</label>
+        <select name="id_layanan" required>
+            <option value="">Pilih Layanan</option>
+            <?php while ($l = $data_layanan->fetch_assoc()): ?>
+                <option value="<?= aman($l['id_layanan']) ?>"
+                    <?= ($edit_detail['id_layanan'] ?? '') == $l['id_layanan'] ? 'selected' : '' ?>>
+                    <?= aman($l['id_layanan']) ?> - <?= aman($l['nama_layanan']) ?>
+                </option>
+            <?php endwhile; ?>
+        </select>
+
+        <label>Jumlah</label>
+        <input type="number" name="jumlah" min="1" required
+            value="<?= aman($edit_detail['jumlah'] ?? '') ?>">
+
+        <label>Tarif Saat Transaksi</label>
+        <input type="number" name="tarif_saat_transaksi" min="0" step="0.01" required
+            value="<?= aman($edit_detail['tarif_saat_transaksi'] ?? '') ?>">
+
+        <label>Ukuran Bordir</label>
+        <input type="text" name="ukuran_bordir" maxlength="50"
+            value="<?= aman($edit_detail['ukuran_bordir'] ?? '') ?>">
+
+        <label>Keterangan</label>
+        <textarea name="keterangan"><?= aman($edit_detail['keterangan'] ?? '') ?></textarea>
+
+        <button type="submit">
+            <?= $edit_detail ? 'Update Data' : 'Simpan Data' ?>
+        </button>
+
+        <?php if ($edit_detail): ?>
+            <a href="detail_pesanan.php">Batal Edit</a>
+        <?php endif; ?>
+
+    </form>
