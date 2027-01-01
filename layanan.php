@@ -164,3 +164,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         mysqli_stmt_close($stmt);
     }
 }
+$data_edit = null;
+
+if (isset($_GET['edit'])) {
+
+    $id_edit = $_GET['edit'];
+
+    $stmt = mysqli_prepare($koneksi,
+        "SELECT * FROM tbl_layanan_030 WHERE id_layanan = ?"
+    );
+
+    mysqli_stmt_bind_param($stmt, "s", $id_edit);
+    mysqli_stmt_execute($stmt);
+
+    $hasil_edit = mysqli_stmt_get_result($stmt);
+    $data_edit = mysqli_fetch_assoc($hasil_edit);
+
+    mysqli_stmt_close($stmt);
+}
+
+$query_kategori = mysqli_query($koneksi,
+    "SELECT id_kategori, nama_kategori
+    FROM tbl_kategori_030
+    ORDER BY id_kategori ASC"
+);
+
+$query_layanan = mysqli_query($koneksi,
+    "SELECT l.*, k.nama_kategori
+    FROM tbl_layanan_030 l
+    LEFT JOIN tbl_kategori_030 k
+    ON l.id_kategori = k.id_kategori
+    ORDER BY l.id_layanan ASC"
+);
+?>
