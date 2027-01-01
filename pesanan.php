@@ -115,3 +115,65 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
         }
+                if ($aksi === 'update') {
+
+            $id_pesanan = trim($_POST['id_pesanan'] ?? '');
+            $id_pelanggan = trim($_POST['id_pelanggan'] ?? '');
+            $tanggal_pesanan = trim($_POST['tanggal_pesanan'] ?? '');
+            $tanggal_deadline = trim($_POST['tanggal_deadline'] ?? '');
+            $tanggal_pengambilan = trim($_POST['tanggal_pengambilan'] ?? '');
+            $jenis_bahan = trim($_POST['jenis_bahan'] ?? '');
+            $catatan_pesanan = trim($_POST['catatan_pesanan'] ?? '');
+            $status_pesanan = trim($_POST['status_pesanan'] ?? '');
+
+            if (
+                $id_pesanan === '' ||
+                $id_pelanggan === '' ||
+                $tanggal_pesanan === '' ||
+                $tanggal_deadline === '' ||
+                $jenis_bahan === '' ||
+                $status_pesanan === ''
+            ) {
+                $message = "Field wajib harus diisi!";
+
+            } elseif (
+                !in_array($status_pesanan, ['Menunggu', 'Diproses', 'Selesai', 'Diambil'], true)
+            ) {
+                $message = "Status pesanan tidak valid!";
+
+            } elseif ($tanggal_deadline < $tanggal_pesanan) {
+                $message = "Tanggal deadline tidak boleh sebelum tanggal pesanan!";
+
+            } else {
+
+                $stmt = $koneksi->prepare(
+                    "UPDATE tbl_pesanan_030 SET
+                    id_pelanggan = ?,
+                    tanggal_pesanan = ?,
+                    tanggal_deadline = ?,
+                    tanggal_pengambilan = NULLIF(?, ''),
+                    jenis_bahan = ?,
+                    catatan_pesanan = ?,
+                    status_pesanan = ?
+                    WHERE id_pesanan = ?"
+                );
+
+                $stmt->bind_param(
+                    "ssssssss",
+                    $id_pelanggan,
+                    $tanggal_pesanan,
+                    $tanggal_deadline,
+                    $tanggal_pengambilan,
+                    $jenis_bahan,
+                    $catatan_pesanan,
+                    $status_pesanan,
+                    $id_pesanan
+                );
+
+                $stmt->execute();
+                $stmt->close();
+
+                header("Location: pesanan.php?success=2");
+                exit();
+            }
+        }
