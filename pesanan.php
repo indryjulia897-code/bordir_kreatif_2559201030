@@ -519,3 +519,22 @@ $success = $_GET['success'] ?? '';
     </a>
 
 </div>
+<footer>
+    <p>&copy; 2027 THREAD & CO. All rights reserved.</p>
+
+    <p>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">YouTube</a>
+    </p>
+
+    <p>
+        Contact:
+        <a href="mailto:indryjulia897@gmail.com">
+            indryjulia897@gmail.com
+        </a>
+    </p>
+</footer>
+
+</body>
+</html>
