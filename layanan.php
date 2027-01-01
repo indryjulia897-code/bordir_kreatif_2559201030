@@ -18,3 +18,69 @@ if (empty($_SESSION['csrf_token'])) {
 
 $pesan = "";
 $jenis_pesan = "";
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    if (
+        !isset($_POST['csrf_token']) ||
+        !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])
+    ) {
+        die("Token keamanan tidak valid.");
+    }
+
+    $aksi = $_POST['aksi'] ?? '';
+
+    if ($aksi === 'tambah') {
+
+        $id_layanan = trim($_POST['id_layanan'] ?? '');
+        $id_kategori = trim($_POST['id_kategori'] ?? '');
+        $nama_layanan = trim($_POST['nama_layanan'] ?? '');
+        $deskripsi = trim($_POST['deskripsi'] ?? '');
+        $tarif = $_POST['tarif'] ?? '';
+        $estimasi = $_POST['estimasi_pengerjaan'] ?? '';
+        $status = $_POST['status_layanan'] ?? '';
+
+        if (
+            $id_layanan === '' ||
+            $id_kategori === '' ||
+            $nama_layanan === '' ||
+            $tarif === '' ||
+            $estimasi === '' ||
+            !is_numeric($tarif) ||
+            !ctype_digit((string)$estimasi) ||
+            !in_array($status, ['Sedia', 'Tidak tersedia'], true)
+        ) {
+            $pesan = "Mohon isi data layanan dengan benar.";
+            $jenis_pesan = "error";
+
+        } else {
+
+            $stmt = mysqli_prepare($koneksi,
+                "INSERT INTO tbl_layanan_030
+                (id_layanan, id_kategori, nama_layanan, deskripsi,
+                tarif, estimasi_pengerjaan, status_layanan)
+                VALUES (?, ?, ?, ?, ?, ?, ?)"
+            );
+
+            mysqli_stmt_bind_param(
+                $stmt,
+                "ssssdis",
+                $id_layanan,
+                $id_kategori,
+                $nama_layanan,
+                $deskripsi,
+                $tarif,
+                $estimasi,
+                $status
+            );
+
+            if (mysqli_stmt_execute($stmt)) {
+                $pesan = "Data layanan berhasil ditambahkan.";
+                $jenis_pesan = "success";
+            } else {
+                $pesan = "Gagal menambahkan data layanan. Periksa kembali data yang dimasukkan.";
+                $jenis_pesan = "error";
+            }
+
+            mysqli_stmt_close($stmt);
+        }
+    }
