@@ -177,3 +177,88 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit();
             }
         }
+                if ($aksi === 'delete') {
+
+            $id_pesanan = trim($_POST['id_pesanan'] ?? '');
+
+            if ($id_pesanan !== '') {
+
+                $stmt = $koneksi->prepare(
+                    "DELETE FROM tbl_pesanan_030 WHERE id_pesanan = ?"
+                );
+
+                $stmt->bind_param("s", $id_pesanan);
+                $stmt->execute();
+                $stmt->close();
+            }
+
+            header("Location: pesanan.php?success=3");
+            exit();
+        }
+
+    } catch (mysqli_sql_exception $e) {
+
+        if ($e->getCode() == 1451) {
+            $message = "Pesanan tidak dapat dihapus karena masih digunakan pada tabel lain.";
+
+        } elseif ($e->getCode() == 1062) {
+            $message = "ID Pesanan sudah terdaftar!";
+
+        } elseif ($e->getCode() == 1452) {
+            $message = "ID Pelanggan tidak ditemukan!";
+
+        } else {
+            error_log($e->getMessage());
+            $message = "Operasi database gagal. Periksa kembali data pesanan.";
+        }
+    }
+}
+if (isset($_GET['edit']) && $_GET['edit'] !== '') {
+
+    $id_edit = trim($_GET['edit']);
+
+    $stmt = $koneksi->prepare(
+        "SELECT * FROM tbl_pesanan_030 WHERE id_pesanan = ?"
+    );
+
+    $stmt->bind_param("s", $id_edit);
+    $stmt->execute();
+
+    $result_edit = $stmt->get_result();
+    $edit_pesanan = $result_edit->fetch_assoc();
+
+    $stmt->close();
+
+    if (!$edit_pesanan) {
+        $message = "Data pesanan tidak ditemukan!";
+    }
+}
+
+$result_pelanggan = $koneksi->query(
+    "SELECT id_pelanggan, nama_pelanggan
+    FROM tbl_pelanggan_030
+    ORDER BY id_pelanggan ASC"
+);
+
+$pelanggan_list = [];
+
+while ($row = $result_pelanggan->fetch_assoc()) {
+    $pelanggan_list[] = $row;
+}
+
+$result = $koneksi->query(
+    "SELECT p.*, pl.nama_pelanggan
+    FROM tbl_pesanan_030 p
+    LEFT JOIN tbl_pelanggan_030 pl
+    ON p.id_pelanggan = pl.id_pelanggan
+    ORDER BY p.id_pesanan ASC"
+);
+
+$pesan_sukses = [
+    '1' => 'Data pesanan berhasil ditambahkan!',
+    '2' => 'Data pesanan berhasil diperbarui!',
+    '3' => 'Data pesanan berhasil dihapus!'
+];
+
+$success = $_GET['success'] ?? '';
+?>
