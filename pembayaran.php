@@ -171,3 +171,63 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+if (isset($_GET['edit']) && $_SERVER['REQUEST_METHOD'] !== 'POST') {
+
+    $id = (string)$_GET['edit'];
+
+    $stmt = $koneksi->prepare("
+        SELECT *
+        FROM tbl_pembayaran_030
+        WHERE id_pembayaran = ?
+    ");
+
+    $stmt->bind_param("s", $id);
+    $stmt->execute();
+
+    $data = $stmt->get_result()->fetch_assoc();
+
+    $stmt->close();
+
+    if ($data) {
+        $input = $data;
+        $edit = true;
+    } else {
+        $message = 'Data pembayaran tidak ditemukan.';
+    }
+}
+
+$data_pesanan = $koneksi->query("
+    SELECT
+        p.id_pesanan,
+        pl.nama_pelanggan
+    FROM tbl_pesanan_030 p
+    JOIN tbl_pelanggan_030 pl
+        ON p.id_pelanggan = pl.id_pelanggan
+    ORDER BY p.id_pesanan ASC
+");
+
+$result = $koneksi->query("
+    SELECT
+        b.id_pembayaran,
+        b.id_pesanan,
+        b.tanggal_pembayaran,
+        b.metode_pembayaran,
+        b.jumlah_bayar,
+        b.status_pembayaran,
+        pl.nama_pelanggan
+    FROM tbl_pembayaran_030 b
+    JOIN tbl_pesanan_030 p
+        ON b.id_pesanan = p.id_pesanan
+    JOIN tbl_pelanggan_030 pl
+        ON p.id_pelanggan = pl.id_pelanggan
+    ORDER BY b.tanggal_pembayaran DESC, b.id_pembayaran ASC
+");
+
+$pesan_sukses = [
+    '1' => 'Data pembayaran berhasil ditambahkan!',
+    '2' => 'Data pembayaran berhasil diperbarui!',
+    '3' => 'Data pembayaran berhasil dihapus!'
+];
+
+$success = (string)($_GET['success'] ?? '');
+?>
