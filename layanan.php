@@ -143,3 +143,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             mysqli_stmt_close($stmt);
         }
     }
+        elseif ($aksi === 'hapus') {
+
+        $id_layanan = trim($_POST['id_layanan'] ?? '');
+
+        $stmt = mysqli_prepare($koneksi,
+            "DELETE FROM tbl_layanan_030 WHERE id_layanan = ?"
+        );
+
+        mysqli_stmt_bind_param($stmt, "s", $id_layanan);
+
+        if (mysqli_stmt_execute($stmt)) {
+            $pesan = "Data layanan berhasil dihapus.";
+            $jenis_pesan = "success";
+        } else {
+            $pesan = "Layanan tidak dapat dihapus karena masih digunakan pada detail pesanan.";
+            $jenis_pesan = "error";
+        }
+
+        mysqli_stmt_close($stmt);
+    }
+}
