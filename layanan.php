@@ -84,3 +84,62 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             mysqli_stmt_close($stmt);
         }
     }
+        elseif ($aksi === 'edit') {
+
+        $id_layanan = trim($_POST['id_layanan'] ?? '');
+        $id_kategori = trim($_POST['id_kategori'] ?? '');
+        $nama_layanan = trim($_POST['nama_layanan'] ?? '');
+        $deskripsi = trim($_POST['deskripsi'] ?? '');
+        $tarif = $_POST['tarif'] ?? '';
+        $estimasi = $_POST['estimasi_pengerjaan'] ?? '';
+        $status = $_POST['status_layanan'] ?? '';
+
+        if (
+            $id_layanan === '' ||
+            $id_kategori === '' ||
+            $nama_layanan === '' ||
+            $tarif === '' ||
+            $estimasi === '' ||
+            !is_numeric($tarif) ||
+            !ctype_digit((string)$estimasi) ||
+            !in_array($status, ['Sedia', 'Tidak tersedia'], true)
+        ) {
+            $pesan = "Data layanan belum lengkap atau tidak valid.";
+            $jenis_pesan = "error";
+
+        } else {
+
+            $stmt = mysqli_prepare($koneksi,
+                "UPDATE tbl_layanan_030
+                SET id_kategori = ?,
+                    nama_layanan = ?,
+                    deskripsi = ?,
+                    tarif = ?,
+                    estimasi_pengerjaan = ?,
+                    status_layanan = ?
+                WHERE id_layanan = ?"
+            );
+
+            mysqli_stmt_bind_param(
+                $stmt,
+                "sssdiss",
+                $id_kategori,
+                $nama_layanan,
+                $deskripsi,
+                $tarif,
+                $estimasi,
+                $status,
+                $id_layanan
+            );
+
+            if (mysqli_stmt_execute($stmt)) {
+                $pesan = "Data layanan berhasil diperbarui.";
+                $jenis_pesan = "success";
+            } else {
+                $pesan = "Gagal memperbarui data layanan.";
+                $jenis_pesan = "error";
+            }
+
+            mysqli_stmt_close($stmt);
+        }
+    }
