@@ -197,3 +197,40 @@ $query_layanan = mysqli_query($koneksi,
     ORDER BY l.id_layanan ASC"
 );
 ?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Layanan | THREAD & CO.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>THREAD & CO.</h1>
+
+    <nav>
+        <ul>
+            <li><a href="index.php">Home</a></li>
+            <li><a href="pelanggan.php">Pelanggan</a></li>
+            <li><a href="kategori.php">Kategori</a></li>
+            <li><a href="layanan.php">Layanan</a></li>
+            <li><a href="pesanan.php">Pesanan</a></li>
+            <li><a href="detail_pesanan.php">Detail Pesanan</a></li>
+            <li><a href="pembayaran.php">Pembayaran</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="layanan-container">
+
+    <h1>DATA LAYANAN</h1>
+    <p>Kelola berbagai layanan jahit dan bordir THREAD & CO.</p>
+
+    <?php if ($pesan !== '') : ?>
+        <div class="alert <?= aman($jenis_pesan); ?>">
+            <?= aman($pesan); ?>
+        </div>
+    <?php endif; ?>
