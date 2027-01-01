@@ -240,3 +240,47 @@ $success = $_GET['success'] ?? '';
         <?php endif; ?>
 
     </form>
+        <h3>Daftar Detail Pesanan</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID Detail</th>
+                <th>ID Pesanan</th>
+                <th>Nama Layanan</th>
+                <th>Jumlah</th>
+                <th>Tarif</th>
+                <th>Ukuran Bordir</th>
+                <th>Keterangan</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <?php while ($d = $data_detail->fetch_assoc()): ?>
+                <tr>
+                    <td><?= aman($d['id_detail_pesanan']) ?></td>
+                    <td><?= aman($d['id_pesanan']) ?></td>
+                    <td><?= aman($d['nama_layanan']) ?></td>
+                    <td><?= aman($d['jumlah']) ?></td>
+                    <td>Rp <?= number_format($d['tarif_saat_transaksi'], 0, ',', '.') ?></td>
+                    <td><?= aman($d['ukuran_bordir'] ?? '-') ?></td>
+                    <td><?= aman($d['keterangan'] ?? '-') ?></td>
+                    <td>
+                        <a href="detail_pesanan.php?edit=<?= urlencode($d['id_detail_pesanan']) ?>">Edit</a>
+
+                        <form method="POST" action="detail_pesanan.php">
+                            <input type="hidden" name="csrf_token" value="<?= aman($_SESSION['csrf_token']) ?>">
+                            <input type="hidden" name="aksi" value="delete">
+                            <input type="hidden" name="id_detail_pesanan" value="<?= aman($d['id_detail_pesanan']) ?>">
+                            <button type="submit" onclick="return confirm('Yakin ingin menghapus data ini?')">
+                                Hapus
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            <?php endwhile; ?>
+        </tbody>
+    </table>
+
+</main>
