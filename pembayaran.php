@@ -457,3 +457,10 @@ $success = (string)($_GET['success'] ?? '');
     </table>
 
 </div>
+<footer>
+    <p>&copy; 2026 THREAD & CO. All rights reserved.</p>
+    <p>Contact: indryjulia897@gmail.com</p>
+</footer>
+
+</body>
+</html>
