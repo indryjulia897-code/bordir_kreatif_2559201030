@@ -26,3 +26,35 @@ if (empty($_SESSION['csrf_token'])) {
 
 $message = "";
 $edit_detail = null;
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'] ?? '')) {
+        die("Token tidak valid.");
+    }
+
+    $aksi = $_POST['aksi'] ?? '';
+
+    try {
+        if ($aksi === 'create') {
+            $id_detail_pesanan = trim($_POST['id_detail_pesanan']);
+            $id_pesanan = trim($_POST['id_pesanan']);
+            $id_layanan = trim($_POST['id_layanan']);
+            $jumlah = (int) $_POST['jumlah'];
+            $tarif_saat_transaksi = (float) $_POST['tarif_saat_transaksi'];
+            $ukuran_bordir = trim($_POST['ukuran_bordir']);
+            $keterangan = trim($_POST['keterangan']);
+
+            if ($id_detail_pesanan === '' || $id_pesanan === '' || $id_layanan === '' || $jumlah <= 0 || $tarif_saat_transaksi < 0) {
+                throw new Exception("Data wajib diisi dengan benar.");
+            }
+
+            $stmt = $koneksi->prepare("INSERT INTO tbl_detail_pesanan_030
+                (id_detail_pesanan, id_pesanan, id_layanan, jumlah, tarif_saat_transaksi, ukuran_bordir, keterangan)
+                VALUES (?, ?, ?, ?, ?, NULLIF(?, ''), NULLIF(?, ''))");
+
+            $stmt->bind_param("sssidss", $id_detail_pesanan, $id_pesanan, $id_layanan, $jumlah, $tarif_saat_transaksi, $ukuran_bordir, $keterangan);
+            $stmt->execute();
+            $stmt->close();
+
+            header("Location: detail_pesanan.php?success=tambah");
+            exit();
+        }
